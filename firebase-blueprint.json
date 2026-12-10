@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for cloud music sync",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "CloudPlaylist": {
+      "title": "CloudPlaylist",
+      "description": "User-created custom playlist synced across devices",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "coverAccent": {
+          "type": "string",
+          "enum": ["emerald", "amber", "slate", "rose", "indigo"],
+          "maxLength": 20
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tracks": {
+          "type": "array",
+          "description": "Bounded list of up to 100 track objects"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "coverAccent", "tracks", "createdAt", "updatedAt"]
+    },
+    "LikedLibrary": {
+      "title": "LikedLibrary",
+      "description": "User's liked songs collection synced across devices",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tracks": {
+          "type": "array",
+          "description": "Bounded list of up to 200 liked track objects"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "tracks", "updatedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Single playback history event for jump-back-in and listening stats",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "album": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "genre": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "duration": {
+          "type": "number"
+        },
+        "artwork": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "streamUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "youtubeVideoId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "source": {
+          "type": "string",
+          "enum": ["youtube", "audius", "csv"],
+          "maxLength": 20
+        },
+        "playedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "trackId", "title", "artist", "duration", "source", "playedAt"]
+    },
+    "StudioPreferences": {
+      "title": "StudioPreferences",
+      "description": "User's persistent Studio EQ curves, custom presets, engine profile, and sleep timer mode",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eqEnabled": {
+          "type": "boolean"
+        },
+        "activePresetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "gains": {
+          "type": "array",
+          "description": "5-band EQ dB gains [-12..12]"
+        },
+        "customPresets": {
+          "type": "array",
+          "description": "Bounded list of up to 20 custom saved EQ presets"
+        },
+        "audioQuality": {
+          "type": "string",
+          "enum": ["lossless", "high", "saver"],
+          "maxLength": 20
+        },
+        "crossfadeEnabled": {
+          "type": "boolean"
+        },
+        "autoPlayRadio": {
+          "type": "boolean"
+        },
+        "sleepTimerMode": {
+          "type": "string",
+          "enum": ["off", "15", "30", "45", "60", "track-end"],
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "eqEnabled",
+        "activePresetId",
+        "gains",
+        "customPresets",
+        "audioQuality",
+        "crossfadeEnabled",
+        "autoPlayRadio",
+        "sleepTimerMode",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {"$ref": "#/entities/UserProfile"},
+      "description": "Owner-only user profile document"
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": {"$ref": "#/entities/CloudPlaylist"},
+      "description": "Owner-only synced custom playlists"
+    },
+    "/users/{userId}/library/{docId}": {
+      "schema": {"$ref": "#/entities/LikedLibrary"},
+      "description": "Owner-only liked songs document (docId: liked)"
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": {"$ref": "#/entities/HistoryEntry"},
+      "description": "Owner-only listening history entries"
+    },
+    "/users/{userId}/preferences/{docId}": {
+      "schema": {"$ref": "#/entities/StudioPreferences"},
+      "description": "Owner-only Studio EQ and playback preferences document (docId: studio)"
+    }
+  }
+}

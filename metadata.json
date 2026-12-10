@@ -1,0 +1,6 @@
+{
+  "name": "Musicfy",
+  "description": "Free global music streaming across every genre, artist, and language with custom playlists, studio equalizer, offline playback, and social sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
